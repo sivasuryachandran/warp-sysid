@@ -1,0 +1,3 @@
+model,rms_theta_err_rad,rms_x_err_m,max_theta_err_rad
+calibrated,1.84e-05,7.00e-05,6.96e-05
+uncalibrated_guess,2.21e-01,1.24e-01,6.76e-01

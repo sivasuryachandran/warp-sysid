@@ -1,0 +1,6 @@
+system,param,tape_grad,finite_diff,rel_err,finite
+pendulum,log m,-2.127299e-04,-2.136699e-04,4.40e-03,True
+pendulum,log b,9.652704e-04,9.655814e-04,3.22e-04,True
+pendulum,log tau_c,1.261642e-04,1.249669e-04,9.58e-03,True
+contact,log k,-7.543338e-04,-7.549198e-04,7.76e-04,True
+contact,log c,1.122269e-03,1.122254e-03,1.29e-05,True

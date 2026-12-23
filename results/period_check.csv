@@ -1,0 +1,7 @@
+method,dt,period_s,rel_err_vs_exact
+exact (elliptic K),,1.5125987,0
+small-angle 2*pi*sqrt(L/g),,1.4185034,-6.22e-02
+RK4,0.0005,1.5125987,-1.05e-12
+RK4,0.001,1.5125987,-2.90e-11
+semi-implicit Euler,0.001,1.5125980,-4.42e-07
+explicit Euler,0.001,1.5229682,6.86e-03

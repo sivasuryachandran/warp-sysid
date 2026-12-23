@@ -1,0 +1,7 @@
+excitation,param,sigma,seeds,crlb_std_pct,linearized_std_2000_draws_pct,measured_std_pct,mean_err_pct,worst_abs_err_pct,fisher_condition
+rich,m,0.01,6,0.161,0.162,0.163,-0.038,0.290,165
+rich,b,0.01,6,0.428,0.427,0.312,-0.116,0.466,165
+rich,tau_c,0.01,6,1.408,1.413,1.136,-0.096,1.822,165
+weak,m,0.01,6,0.363,0.368,0.365,+0.277,0.735,227
+weak,b,0.01,6,5.136,5.215,1.635,+0.829,3.027,227
+weak,tau_c,0.01,6,1.797,1.799,0.683,-0.695,1.697,227
