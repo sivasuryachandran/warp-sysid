@@ -1,7 +1,10 @@
 # Follow-up experiments W1–W4: predictions vs measurements
 
-The predictions are in `results/gap_predictions.md`, committed before anything ran (commit 5d4e261). They are not
+The predictions are in `results/gap_predictions.md`, committed before anything ran (commit dbadd48). They are not
 edited. This file puts each prediction next to what was measured, and says plainly where a prediction was wrong.
+
+**Commit hashes.** On 2026-12-27 the repository history was rewritten to change only the commit email to a GitHub
+noreply address (file contents, messages and dates unchanged), so every commit hash changed. Hashes here are the new ones.
 
 Where each item ran:
 - **W1, W2, W4:** Mac CPU (Apple arm64), Warp 1.20.0, Python 3.12. Logs: `logs/gaps_run/01_w1.log`, `02_w2.log`, `04_w4.log`.
