@@ -39,4 +39,4 @@ for item in "${ITEMS[@]}"; do
   tail -n 2 "$log" | sed 's/^/    /'
 done
 echo "--- summary ($SUMMARY)"; cat "$SUMMARY"
-[[ -f $LOG/SKIPPED.md ]] && { echo "--- skipped"; cat "$LOG/SKIPPED.md"; }
+if [[ -f $LOG/SKIPPED.md ]]; then echo "--- skipped"; cat "$LOG/SKIPPED.md"; fi  # no file: exit 0, not 1
