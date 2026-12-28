@@ -1,0 +1,19 @@
+Warp 1.20.0 initialized:
+   CUDA not enabled in this build
+   Devices:
+     "cpu"      : "arm"
+   Kernel cache:
+     ~/Library/Caches/warp/1.20.0
+Module sysid.cartpole 3e8c08c load on device 'cpu' took 1.44 ms  (cached)
+seed 0: trained_calibrated 95.5/93.2  trained_uncalibrated 100.0/99.8  lqr_calibrated 97.0/95.4  lqr_uncalibrated 100.0/99.9  (4 s)
+seed 1: trained_calibrated 95.0/92.8  trained_uncalibrated 100.0/99.9  lqr_calibrated 96.5/92.2  lqr_uncalibrated 100.0/99.7  (4 s)
+seed 2: trained_calibrated 95.0/91.0  trained_uncalibrated 100.0/99.6  lqr_calibrated 95.5/89.8  lqr_uncalibrated 99.5/98.8  (4 s)
+seed 3: trained_calibrated 97.0/85.4  trained_uncalibrated 100.0/98.8  lqr_calibrated 98.0/91.2  lqr_uncalibrated 99.5/99.2  (4 s)
+seed 4: trained_calibrated 95.5/93.7  trained_uncalibrated 100.0/100.0  lqr_calibrated 97.0/94.6  lqr_uncalibrated 100.0/100.0  (4 s)
+seed 5: trained_calibrated 95.0/86.2  trained_uncalibrated 100.0/99.5  lqr_calibrated 96.0/88.3  lqr_uncalibrated 100.0/99.0  (4 s)
+seed 6: trained_calibrated 96.0/92.2  trained_uncalibrated 100.0/100.0  lqr_calibrated 96.5/89.1  lqr_uncalibrated 100.0/99.6  (4 s)
+seed 7: trained_calibrated 97.5/97.8  trained_uncalibrated 100.0/100.0  lqr_calibrated 97.5/98.8  lqr_uncalibrated 100.0/99.8  (4 s)
+seed 8: trained_calibrated 96.5/87.8  trained_uncalibrated 100.0/99.8  lqr_calibrated 98.0/92.7  lqr_uncalibrated 100.0/99.5  (4 s)
+seed 9: trained_calibrated 95.0/88.6  trained_uncalibrated 100.0/99.1  lqr_calibrated 97.0/91.2  lqr_uncalibrated 100.0/99.3  (4 s)
+wrote results/controller_seeds.csv
+wrote results/controller_seeds.md

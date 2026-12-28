@@ -1,0 +1,39 @@
+Warp 1.20.0 initialized:
+   CUDA not enabled in this build
+   Devices:
+     "cpu"      : "arm"
+   Kernel cache:
+     ~/Library/Caches/warp/1.20.0
+Module sysid.contact 0f62335 load on device 'cpu' took 14.64 ms  (cached)
+Module sysid.common c359425 load on device 'cpu' took 0.72 ms  (cached)
+it  100 loss 1.0723e-06  k=5477.17 c=2.09557
+it  200 loss 3.8865e-07  k=5297.69 c=2.05208
+it  300 loss 1.0593e-07  k=5146.89 c=2.02572
+it  400 loss 2.7076e-08  k=5060.83 c=2.01081
+it  500 loss 1.2090e-08  k=5021.17 c=2.00382
+it  600 loss 1.0167e-08  k=5006.27 c=2.00117
+it  700 loss 9.9970e-09  k=5001.63 c=2.00034
+it  800 loss 9.9867e-09  k=5000.45 c=2.00013
+wrote results/contact_convergence.csv
+{
+  "stopped_early": true,
+  "stop_iteration": 862,
+  "max_iters": 3000,
+  "rule": "|change| / value < 0.0001 over 100 iterations, for both k and c",
+  "k": 5000.22216796875,
+  "c": 2.0000901222229004,
+  "err_k_pct": 0.004443359375,
+  "err_c_pct": 0.004506111145019531,
+  "final_loss": 9.986067084355454e-09,
+  "noise_var": 1e-08,
+  "loss_at_true": 9.987143579040088e-09,
+  "final_loss_over_noise_var": 0.9986067084355454,
+  "final_loss_over_loss_at_true": 0.9998922119546881,
+  "k_within_0p1pct_of_final_from": 616,
+  "c_within_0p1pct_of_final_from": 554,
+  "k_within_0p5pct_of_true_from": 487,
+  "err_k_pct_at_400": 1.2284375,
+  "seconds": 45.4
+}
+wrote results/contact_convergence.md
+wrote results/contact_convergence.png

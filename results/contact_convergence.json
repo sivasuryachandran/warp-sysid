@@ -1,0 +1,20 @@
+{
+  "stopped_early": true,
+  "stop_iteration": 862,
+  "max_iters": 3000,
+  "rule": "|change| / value < 0.0001 over 100 iterations, for both k and c",
+  "k": 5000.22216796875,
+  "c": 2.0000901222229004,
+  "err_k_pct": 0.004443359375,
+  "err_c_pct": 0.004506111145019531,
+  "final_loss": 9.986067084355454e-09,
+  "noise_var": 1e-08,
+  "loss_at_true": 9.987143579040088e-09,
+  "final_loss_over_noise_var": 0.9986067084355454,
+  "final_loss_over_loss_at_true": 0.9998922119546881,
+  "k_within_0p1pct_of_final_from": 616,
+  "c_within_0p1pct_of_final_from": 554,
+  "k_within_0p5pct_of_true_from": 487,
+  "err_k_pct_at_400": 1.2284375,
+  "seconds": 45.4
+}

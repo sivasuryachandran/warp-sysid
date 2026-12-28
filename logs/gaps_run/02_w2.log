@@ -1,0 +1,43 @@
+Warp 1.20.0 initialized:
+   CUDA not enabled in this build
+   Devices:
+     "cpu"      : "arm"
+   Kernel cache:
+     ~/Library/Caches/warp/1.20.0
+contact iterations: 862
+Module sysid.pendulum 05aa302 load on device 'cpu' took 1.42 ms  (cached)
+Module sysid.contact 0f62335 load on device 'cpu' took 0.48 ms  (cached)
+Module sysid.cartpole 3e8c08c load on device 'cpu' took 0.60 ms  (cached)
+Module sysid.common c359425 load on device 'cpu' took 0.67 ms  (cached)
+pendulum seed 0: m -0.102%  b -0.072%  tau_c -0.204%  (30 s)
+pendulum seed 1: m +0.001%  b -0.104%  tau_c +0.273%  (30 s)
+pendulum seed 2: m -0.009%  b -0.017%  tau_c -0.217%  (30 s)
+pendulum seed 3: m -0.002%  b -0.008%  tau_c -0.071%  (30 s)
+pendulum seed 4: m -0.037%  b -0.152%  tau_c +0.278%  (37 s)
+pendulum seed 5: m +0.032%  b +0.095%  tau_c -0.132%  (31 s)
+pendulum seed 6: m -0.005%  b +0.047%  tau_c -0.082%  (30 s)
+pendulum seed 7: m +0.026%  b -0.004%  tau_c -0.035%  (31 s)
+pendulum seed 8: m -0.034%  b +0.086%  tau_c -0.284%  (30 s)
+pendulum seed 9: m -0.069%  b +0.026%  tau_c -0.322%  (31 s)
+contact seed 0: k +0.022%  c +0.013%  (45 s)
+contact seed 1: k +0.004%  c +0.004%  (45 s)
+contact seed 2: k +0.002%  c +0.003%  (45 s)
+contact seed 3: k +0.016%  c +0.010%  (45 s)
+contact seed 4: k +0.001%  c -0.005%  (45 s)
+contact seed 5: k +0.017%  c +0.003%  (45 s)
+contact seed 6: k +0.026%  c +0.013%  (45 s)
+contact seed 7: k -0.006%  c +0.001%  (45 s)
+contact seed 8: k +0.002%  c +0.003%  (45 s)
+contact seed 9: k +0.033%  c +0.014%  (45 s)
+cartpole seed 0: m_cart +0.010%  m_pole -0.033%  l -0.006%  b_c -0.375%  (3 s)
+cartpole seed 1: m_cart -0.054%  m_pole -0.025%  l +0.008%  b_c +0.942%  (3 s)
+cartpole seed 2: m_cart -0.031%  m_pole +0.131%  l +0.001%  b_c +0.033%  (3 s)
+cartpole seed 3: m_cart +0.042%  m_pole -0.032%  l -0.003%  b_c -0.494%  (3 s)
+cartpole seed 4: m_cart +0.011%  m_pole +0.160%  l +0.007%  b_c -0.764%  (3 s)
+cartpole seed 5: m_cart +0.003%  m_pole -0.319%  l -0.021%  b_c +1.117%  (3 s)
+cartpole seed 6: m_cart +0.005%  m_pole -0.078%  l -0.004%  b_c +0.259%  (3 s)
+cartpole seed 7: m_cart -0.001%  m_pole +0.399%  l +0.021%  b_c -0.587%  (3 s)
+cartpole seed 8: m_cart +0.054%  m_pole -0.286%  l -0.021%  b_c -0.354%  (3 s)
+cartpole seed 9: m_cart -0.043%  m_pole +0.219%  l +0.027%  b_c +0.183%  (3 s)
+wrote results/headline_seeds.csv
+wrote results/headline_seeds.md
