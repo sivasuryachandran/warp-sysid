@@ -9,8 +9,10 @@ through the cart-pole is then stress-tested against parameter error.
 
 **Headline:** mass and both friction coefficients of the pendulum recovered to **within 0.21%** from a guess
 2–5× off, with the loss stopping exactly at the sensor-noise floor. Contact stiffness/damping recovered to within
-**1.2%**, and all four cart-pole parameters to within **0.4%**. All numbers come from synthetic data with known
-ground truth, run on a laptop CPU with Warp 1.20.0.
+**0.005%** once the fit is run to convergence (862 iterations; the earlier 1.2% was a fit stopped at 400), and all
+four cart-pole parameters to within **0.4%**. Over 10 noise seeds the pendulum's worst error is 0.32% and the
+cart-pole's 1.1% (cart friction). All numbers come from synthetic data with known ground truth, run on a laptop
+CPU with Warp 1.20.0.
 
 ## Results
 
@@ -21,8 +23,8 @@ ground truth, run on a laptop CPU with Warp 1.20.0.
 | Pendulum | mass m (kg) | 1.200 | 0.600 | 1.199 | −0.10% |
 | Pendulum | viscous friction b (N·m·s) | 0.0800 | 0.300 | 0.07994 | −0.07% |
 | Pendulum | Coulomb friction τc (N·m) | 0.0500 | 0.0100 | 0.0499 | −0.21% |
-| Ball contact | stiffness k (N/m) | 5,000 | 2,000 | 5,061 | +1.2% (still improving at 400 iterations) |
-| Ball contact | damping c (N·s/m) | 2.000 | 6.000 | 2.011 | +0.54% |
+| Ball contact | stiffness k (N/m) | 5,000 | 2,000 | 5,000.2 | +0.004% (862 iterations; +1.2% at 400) |
+| Ball contact | damping c (N·s/m) | 2.000 | 6.000 | 2.0001 | +0.005% (862 iterations; +0.54% at 400) |
 | Cart-pole | cart mass (kg) | 1.000 | 1.500 | 0.9997 | −0.03% |
 | Cart-pole | pole mass (kg) | 0.100 | 0.050 | 0.1004 | +0.37% |
 | Cart-pole | pole half-length l (m) | 0.500 | 0.800 | 0.5001 | +0.02% |
@@ -31,11 +33,26 @@ ground truth, run on a laptop CPU with Warp 1.20.0.
 - Pendulum: 8 trajectories × 1,000 steps (2 s at dt = 2 ms), angle noise σ = 0.002 rad, 800 Adam iterations,
   about 46 s on CPU. Final loss 4.02e-6 = σ² (4.0e-6): the fit stops at the noise floor, which is the right
   place to stop.
-- Contact: 3 drops × 1,500 steps (dt = 0.5 ms), noise 1e-4 m, 400 iterations, 31 s.
+- Contact: 3 drops × 1,500 steps (dt = 0.5 ms), noise 1e-4 m. The original run stopped at 400 iterations (31 s)
+  with k still moving. Run until k and c change by less than 1e-4 over 100 iterations, it stops at iteration 862
+  (45 s) with the loss at 0.999 × σ² and equal to the loss at the true parameters
+  (`experiments/contact_convergence.py`, `results/contact_convergence.md`).
 - Cart-pole: 8 trajectories × 200 steps, pole hanging and shaken by known random forces (no controller),
   noise on cart position and pole angle only, 600 iterations, 5 s. Loss stops at the noise floor (5.2e-6).
 
 ![pendulum calibration](results/pendulum_calibration.png)
+
+**Over 10 noise seeds** (`experiments/headline_seeds.py`): each system keeps its headline clean trajectories and
+redraws only the noise.
+
+| System | Parameter | Mean error ± std | Worst \|error\| |
+| --- | --- | ---: | ---: |
+| Pendulum | m / b / τc | −0.02 ± 0.04% / −0.01 ± 0.08% / −0.08 ± 0.21% | 0.10% / 0.15% / 0.32% |
+| Ball contact (862 it.) | k / c | +0.012 ± 0.013% / +0.006 ± 0.006% | 0.033% / 0.014% |
+| Cart-pole | cart mass / pole mass / l / b_c | 0.00 ± 0.03% / +0.01 ± 0.22% / 0.00 ± 0.02% / 0.00 ± 0.64% | 0.05% / 0.40% / 0.03% / **1.12%** |
+
+The pendulum's spread is close to its Cramér–Rao bound (0.03 / 0.09 / 0.28%). Cart friction is the least certain
+parameter in the repo: one seed in ten is off by 1.1%.
 
 ### Identifiability: viscous vs Coulomb friction (`experiments/fisher.py`, `experiments/identifiability.py`)
 
@@ -173,6 +190,14 @@ point. Predicting the true cart-pole's open-loop response to held-out forces ove
 | calibrated | 1.8e-5 rad | 7.0e-5 rad | 7.0e-5 m |
 | uncalibrated guess | 0.22 rad | 0.68 rad | 0.12 m |
 
+**Repeated over 10 seeds** (`experiments/controller_seeds.py`: new training starts, test starts and parameter
+draws per seed), the uncalibrated design does at least as well in **10 of 10 seeds**, for both controllers:
+
+| Controller | Exact model | ±50% error, mean of 10 draws |
+| --- | ---: | ---: |
+| trained, calibrated / uncalibrated | 95.8 ± 0.9% / 100.0 ± 0.0% | 90.9 ± 3.8% / 99.7 ± 0.4% |
+| LQR, calibrated / uncalibrated | 96.9 ± 0.8% / 99.9 ± 0.2% | 92.3 ± 3.2% / 99.5 ± 0.4% |
+
 So the honest conclusion is narrower than "calibration makes the controller better". Calibration makes the
 model's pole-angle prediction ~12,000× more accurate (RMS error) and its cart-position prediction ~1,800× more
 accurate. A linear balance controller doesn't need that precision. Underestimating pole
@@ -238,6 +263,19 @@ the Stribeck region is narrow (v_s = 0.1 rad/s) the loss barely rises above the 
 is nearly invisible in the residual while τc is biased by 2%. When it's wide (v_s = 0.3) the loss doubles,
 which is the signal to change the friction model rather than trust the numbers.
 
+### CPU vs GPU (`experiments/cpu_vs_gpu.py`, RTX 4090 VM)
+
+The same pendulum calibration on `cpu` and `cuda` gives the same answer: loss and gradient agree to 6e-7
+(relative), and the parameters after 800 iterations to 2e-6. One forward + backward pass (1,000 steps):
+
+| Trajectories | 8 | 64 | 512 | 4,096 | 32,768 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPU speedup over the same VM's CPU | 0.81× | 0.90× | 1.71× | 5.72× | 14.6× |
+
+At the 8 trajectories every calibration here uses, the GPU is *slower* (the full calibration took 70.8 s vs
+59.1 s): each step is one kernel launch with almost no work in it. The GPU pays off from about 512 parallel
+trajectories, for example a large batch of calibrations or a controller trained from many starts.
+
 ## Reproduce
 
 ```bash
@@ -248,7 +286,12 @@ cd experiments && ./run_all.sh           # every table and plot above, ~35-45 mi
 
 CPU is enough. A CUDA GPU is used automatically if present (`SYSID_DEVICE=cpu|cuda` to override).
 
-**Tested with:** Warp 1.20.0 (CPU, Apple arm64), Python 3.12, NumPy / SciPy current releases.
+**Tested with:** Warp 1.20.0 (CPU, Apple arm64), Python 3.12, NumPy / SciPy current releases. The CPU-vs-GPU
+check also ran on an RTX 4090 (Ubuntu 22.04, Python 3.11; Warp 1.20.0 needs Python ≥ 3.11).
+
+**Follow-up experiments** (`experiments/run_gaps.sh`): W1 contact convergence, W2 seed spread, W3 CPU vs GPU,
+W4 controller seeds. Predictions were committed before they ran (`results/gap_predictions.md`); the comparison,
+including the three predictions that were wrong, is in `results/gap_findings.md`.
 
 ## Tests (`tests/`)
 
@@ -310,5 +353,6 @@ tests/                   analytical, energy, gradient and model checks
 - One-joint and cart-pole systems written directly as Warp kernels, not a general articulated-body simulator.
 - Linear controller, fixed 5 s horizon, a single cost function.
 - Gradient descent from one start per run; the initial-guess sweep measures how often that is enough.
-- Headline numbers (the calibration table above) come from a single noise seed per system. The identifiability
-  study repeats the pendulum over 6 seeds; the other systems have no seed spread yet.
+- The calibration table shows one noise seed per system; the 10-seed spread is in the table below it. Seeds
+  vary only the measurement noise, not the initial conditions or inputs.
+- No Cramér–Rao bound for the cart-pole or the contact model, so their seed spreads can't be checked against one.
