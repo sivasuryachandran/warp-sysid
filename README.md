@@ -174,7 +174,8 @@ point. Predicting the true cart-pole's open-loop response to held-out forces ove
 | uncalibrated guess | 0.22 rad | 0.68 rad | 0.12 m |
 
 So the honest conclusion is narrower than "calibration makes the controller better". Calibration makes the
-model ~10,000× more predictive. A linear balance controller doesn't need that precision. Underestimating pole
+model's pole-angle prediction ~12,000× more accurate (RMS error) and its cart-position prediction ~1,800× more
+accurate. A linear balance controller doesn't need that precision. Underestimating pole
 length or cart mass is what breaks it, so with an uncertain model you should design for the heavy/long end of
 the range.
 
@@ -309,3 +310,5 @@ tests/                   analytical, energy, gradient and model checks
 - One-joint and cart-pole systems written directly as Warp kernels, not a general articulated-body simulator.
 - Linear controller, fixed 5 s horizon, a single cost function.
 - Gradient descent from one start per run; the initial-guess sweep measures how often that is enough.
+- Headline numbers (the calibration table above) come from a single noise seed per system. The identifiability
+  study repeats the pendulum over 6 seeds; the other systems have no seed spread yet.
