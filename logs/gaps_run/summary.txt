@@ -1,3 +1,4 @@
 w1   PASS             47s  logs/gaps_run/01_w1.log
 w2   PASS            794s  logs/gaps_run/02_w2.log
+w3   PASS            183s  logs/gaps_run/03_w3.log
 w4   PASS             42s  logs/gaps_run/04_w4.log
